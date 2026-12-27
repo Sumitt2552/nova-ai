@@ -38,8 +38,9 @@ WELCOME = ("👋 Welcome to NOVA AI!\n\nYour personal intelligent AI assistant, 
 
 MENU = {"inline_keyboard": [
     [{"text": "💰 Crypto Price", "callback_data": "/price"}, {"text": "📰 News", "callback_data": "/news"}],
-    [{"text": "🔥 Trending", "callback_data": "/trend"}, {"text": "🧠 My Memory", "callback_data": "/memory"}],
-    [{"text": "🆕 New Chat", "callback_data": "/new"}, {"text": "❓ Help", "callback_data": "/help"}],
+    [{"text": "🔥 Trending", "callback_data": "/trend"}, {"text": "☀️ Briefing", "callback_data": "/briefing"}],
+    [{"text": "🎮 Quiz", "callback_data": "/quiz"}, {"text": "😂 Joke", "callback_data": "/joke"}],
+    [{"text": "🧠 My Memory", "callback_data": "/memory"}, {"text": "❓ Help", "callback_data": "/help"}],
 ]}
 
 HELP = """NOVA AI commands:
@@ -60,7 +61,11 @@ Bas kuch bhi likho, AI jawab dega. Photo, document ya voice bhi bhej sakte ho.
 /remind 10m <kaam> - reminder
 /mode dost|teacher|coder|shayar - baat ka style
 /quiz - quiz khelo
-/briefing - aaj ki briefing"""
+/briefing - aaj ki briefing
+/story <vishay> /poem <vishay> - kahani/kavita
+/translate <text> - anuvaad
+/code <sawal> /study <vishay> /email <baat>
+/fact /riddle /gyan /menu"""
 
 # ---------- Telegram ----------
 def call(method, **params):
@@ -364,6 +369,27 @@ def handle(msg):
         elif cmd == "/briefing":
             typing(chat_id)
             send(chat_id, ai_reply(uid, "Aaj ki subah ki briefing do: crypto market, badi khabrein aur ek motivational line. Search karke taaza jaankari do.", search=True))
+
+        elif cmd == "/story":
+            typing(chat_id); send(chat_id, ai_reply(uid, "Ek chhoti si mazedaar kahani sunao is vishay par: " + (arg.strip() or "dosti aur safalta")))
+        elif cmd == "/poem":
+            typing(chat_id); send(chat_id, ai_reply(uid, "Is vishay par ek sundar Hindi kavita likho: " + (arg.strip() or "zindagi")))
+        elif cmd == "/translate":
+            typing(chat_id); send(chat_id, ai_reply(uid, "Iska anuvaad karo (Hindi hai to English, English hai to Hindi): " + arg.strip()))
+        elif cmd == "/code":
+            typing(chat_id); send(chat_id, ai_reply(uid, "Coding madad karo, code ke saath samjhao: " + arg.strip()))
+        elif cmd == "/study":
+            typing(chat_id); send(chat_id, ai_reply(uid, "Teacher ki tarah aasaan bhasha mein samjhao: " + arg.strip()))
+        elif cmd == "/email":
+            typing(chat_id); send(chat_id, ai_reply(uid, "Ek professional email draft likho is baare mein: " + arg.strip()))
+        elif cmd == "/fact":
+            typing(chat_id); send(chat_id, ai_reply(uid, "Ek hairaan kar dene wala mazedaar fact batao jo kam log jaante hon."))
+        elif cmd == "/riddle":
+            typing(chat_id); send(chat_id, ai_reply(uid, "Ek paheli puchho, jawab mat batao, mera jawab wait karo."))
+        elif cmd == "/gyan":
+            typing(chat_id); send(chat_id, ai_reply(uid, "Aaj ka gyaan: ek gehri motivational baat aur use zindagi mein kaise apnayein, 4-5 line mein."))
+        elif cmd == "/menu":
+            send(chat_id, "NOVA AI Menu 👇", menu=True)
         elif cmd == "/research":
             typing(chat_id); send(chat_id, ai_reply(uid, arg.strip() or text, search=True))
         elif cmd == "/summarize":
