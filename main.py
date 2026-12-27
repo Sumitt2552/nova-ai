@@ -457,6 +457,15 @@ def webhook_main():
                 pass
         def log_message(self, *a):
             pass
+    ext = os.environ.get("RENDER_EXTERNAL_URL", "")
+    if ext and TOKEN:
+        try:
+            data = urllib.parse.urlencode({"url": ext.rstrip("/") + "/webhook"}).encode()
+            req = urllib.request.Request(f"{API}/setWebhook", data=data)
+            with urllib.request.urlopen(req, timeout=30) as r:
+                print("webhook set:", r.read().decode()[:120])
+        except Exception as e:
+            print("webhook error:", e)
     print(f"NOVA AI webhook port {port} par")
     HTTPServer(("0.0.0.0", port), H).serve_forever()
 
