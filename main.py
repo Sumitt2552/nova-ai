@@ -431,8 +431,6 @@ def main():
                 fake = {"chat": cq["message"]["chat"], "from": cq["from"], "text": cq.get("data", "")}
                 handle(fake)
 
-if __name__ == "__main__":
-    webhook_main() if os.environ.get("PORT") else main()
 
 
 # ---------- Cloud Run webhook mode ----------
@@ -461,3 +459,6 @@ def webhook_main():
             pass
     print(f"NOVA AI webhook port {port} par")
     HTTPServer(("0.0.0.0", port), H).serve_forever()
+
+if __name__ == "__main__":
+    webhook_main() if os.environ.get("PORT") else main()
