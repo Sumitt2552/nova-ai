@@ -31,10 +31,18 @@ SYSTEM = ("You are NOVA AI, a smart friendly personal assistant created for Sumi
           "Be helpful, clear and natural. Use saved memories about the user when relevant. "
           "Never claim you searched the web unless search results are provided.")
 
-WELCOME = ("👋 Welcome to NOVA AI!\n\nYour personal intelligent AI assistant, powered by Google Gemini.\n\n"
-           "🧠 Smart AI Conversations\n📸 Image Understanding\n📄 Document Analysis\n🎙️ Voice Intelligence\n"
-           "💻 Coding Assistant\n🌐 Internet Research\n✍️ Writing Assistant\n📊 Data Analysis\n\n"
-           "Ask me anything. I'm ready to help!\n\nCommands: /help /price /news /trend /memory /new")
+WELCOME = ("✨ *Welcome to NOVA AI* ✨\n"
+           "━━━━━━━━━━━━━━━\n"
+           "🤖 Your Personal AI Assistant\n"
+           "⚡ Powered by Google Gemini\n"
+           "━━━━━━━━━━━━━━━\n\n"
+           "🧠 Smart Chat  •  📸 Photo Samajh\n"
+           "📄 Document  •  🎙️ Voice\n"
+           "💻 Coding  •  🌐 Research\n"
+           "💰 Crypto  •  📰 Khabar\n\n"
+           "👇 Neeche button dabao ya kuch bhi likho\n"
+           "Hindi • English • Hinglish — sab chalega!")
+BANNER = "https://raw.githubusercontent.com/Sumitt2552/nova-ai/main/banner.jpg"
 
 MENU = {"inline_keyboard": [
     [{"text": "💰 Crypto Price", "callback_data": "/price"}, {"text": "📰 News", "callback_data": "/news"}],
@@ -319,7 +327,11 @@ def handle(msg):
             send(chat_id, gemini(parts))
             return
         if cmd in ("/start",):
-            send(chat_id, WELCOME, menu=True)
+            try:
+                call("sendPhoto", chat_id=chat_id, photo=BANNER, caption=WELCOME,
+                     parse_mode="Markdown", reply_markup=MENU)
+            except Exception:
+                send(chat_id, WELCOME, menu=True)
         elif cmd == "/help":
             send(chat_id, HELP, menu=True)
         elif cmd == "/about":
@@ -483,6 +495,19 @@ def webhook_main():
                 pass
         def log_message(self, *a):
             pass
+    try:
+        cmds = [{"command": c, "description": d} for c, d in [
+            ("start", "🚀 Bot shuru karo"), ("menu", "📋 Menu kholo"),
+            ("price", "💰 Crypto price"), ("news", "📰 Taaza khabar"),
+            ("trend", "🔥 Trending topic"), ("briefing", "☀️ Aaj ki briefing"),
+            ("research", "🌐 Search karke jawab"), ("quiz", "🎮 Quiz khelo"),
+            ("joke", "😂 Joke sunao"), ("memory", "🧠 Meri memory"),
+            ("new", "🆕 Nayi baat-cheet"), ("help", "❓ Saari madad")]]
+        call("setMyCommands", commands=cmds)
+        call("setMyDescription", description="✨ NOVA AI — Your Personal AI Assistant, powered by Google Gemini. Hindi, English, Hinglish mein baat karo, photo/document/voice bhejo, crypto price aur khabar pao.")
+        call("setMyShortDescription", short_description="🤖 NOVA AI | Personal AI Assistant by Sumit")
+    except Exception as e:
+        print("profile setup:", e)
     ext = os.environ.get("RENDER_EXTERNAL_URL", "")
     if ext and TOKEN:
         try:
